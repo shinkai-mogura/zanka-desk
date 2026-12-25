@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111114">
+<title>残火デスク | ZANKA DESK</title>
+<style>
+:root{--bg:#101013;--panel:#19191f;--panel2:#202027;--line:#303039;--text:#f2f0f2;--muted:#9997a2;--red:#d94b55;--red2:#8d2835;--silver:#c7c5cc;--green:#9ac6a8;--amber:#e0b66c;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#382027 0,transparent 36%),var(--bg);color:var(--text);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.5}
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:1120px;margin:auto;padding:22px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 2px 24px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:13px}.sigil{width:42px;height:42px;border:1px solid #8d3943;border-radius:13px;display:grid;place-items:center;color:#ef7b83;font-family:serif;font-size:24px;box-shadow:0 0 24px #a72b3826}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.28em}.brand strong{font-size:17px;letter-spacing:.13em}.date{font-size:12px;color:var(--muted);text-align:right}
+.hero{display:flex;justify-content:space-between;align-items:end;padding:28px 2px 20px;gap:18px}.eyebrow{font-size:10px;letter-spacing:.24em;color:#e17b83}.hero h1{font-size:clamp(25px,5vw,38px);line-height:1.2;margin:7px 0 8px;letter-spacing:.04em}.hero p{margin:0;color:var(--muted);font-size:13px}.streak{border:1px solid var(--line);border-radius:14px;padding:12px 15px;min-width:112px;text-align:center;background:#17171c}.streak b{font-size:23px;color:#f08088}.streak span{display:block;color:var(--muted);font-size:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 22px}.stat{background:linear-gradient(145deg,#202027,#17171c);border:1px solid var(--line);border-radius:15px;padding:14px}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{font-size:25px;display:block;margin-top:3px}.stat em{font-style:normal;font-size:10px;color:#e17b83}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.85fr);gap:15px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:15px;box-shadow:0 10px 30px #00000018}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.panelhead h2{font-size:14px;margin:0;letter-spacing:.06em}.sub{font-size:10px;color:var(--muted)}
+textarea,input,select{background:#111115;color:var(--text);border:1px solid #383840;border-radius:11px;padding:11px 12px;outline:none;width:100%}textarea:focus,input:focus,select:focus{border-color:#b54b56;box-shadow:0 0 0 3px #b54b561c}textarea{resize:vertical;min-height:76px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}.formgrid .wide{grid-column:1/-1}.label{font-size:10px;color:var(--muted);display:block;margin:0 0 5px 2px}
+.btn{border:1px solid #4a343a;background:#2b1d22;color:#ffecef;padding:10px 14px;border-radius:11px;font-size:12px;font-weight:650}.btn.primary{background:linear-gradient(135deg,#a93442,#70232f);border-color:#b84b57}.btn.ghost{background:transparent;border-color:var(--line);color:var(--silver)}.btn.small{padding:6px 9px;font-size:10px}.btn:active{transform:translateY(1px)}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px;flex-wrap:wrap}
+.quickrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.chip{border:1px solid var(--line);background:#17171c;border-radius:999px;padding:6px 10px;font-size:10px;color:var(--silver)}
+.tabs{display:flex;gap:6px;overflow:auto;padding-bottom:3px}.tab{white-space:nowrap;background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:10px}.tab.active{background:#43232a;border-color:#87404a;color:#fff}
+.tasklist{display:grid;gap:8px}.task{background:#202027;border:1px solid #34343d;border-radius:13px;padding:12px;display:grid;grid-template-columns:22px 1fr auto;gap:9px;align-items:start}.task.done{opacity:.55}.task.done .tasktitle{text-decoration:line-through}.check{appearance:none;width:18px;height:18px;border:1px solid #66616c;border-radius:6px;margin:2px 0 0;background:#151519}.check:checked{background:#a63b49;border-color:#d76a75;box-shadow:inset 0 0 0 4px #a63b49}
+.tasktitle{font-size:13px;font-weight:650;overflow-wrap:anywhere}.tasknote{font-size:11px;color:var(--muted);margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tag{font-size:9px;color:#c9c5ce;background:#303039;padding:3px 7px;border-radius:999px}.tag.red{color:#ffb6bd;background:#51252d}.tag.amber{color:#f0d39c;background:#463820}.tasktools{display:flex;gap:4px}.iconbtn{border:0;background:transparent;color:#a8a5af;padding:4px;font-size:13px}
+.focusbox{background:linear-gradient(145deg,#2b1c22,#1b191f);border:1px solid #61313a;border-radius:15px;padding:15px}.focusbox h3{font-size:13px;margin:0 0 4px}.focusbox p{font-size:10px;color:#c4aeb2;margin:0 0 12px}.focusitem{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #ffffff12;font-size:12px}.focusitem input{width:16px;height:16px;accent-color:#c64b58}
+.empty{padding:26px 12px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed #41414a;border-radius:13px}
+.template{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff10}.template:last-child{border:0}.template strong{display:block;font-size:12px}.template span{font-size:10px;color:var(--muted)}
+.progress{height:7px;background:#33323a;border-radius:99px;overflow:hidden;margin:12px 0 5px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#8c2936,#e16b75);border-radius:99px}
+.footer{color:#777580;font-size:10px;text-align:center;padding:18px 0}.notice{font-size:10px;color:#9d9aa4;margin-top:10px}
+.modalback{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modalback.show{display:flex}.modal{max-width:470px;width:100%;background:#1c1b21;border:1px solid #4a3940;border-radius:18px;padding:20px;max-height:90vh;overflow:auto}.modal h3{margin:0 0 14px;font-size:16px}.modal .formgrid{margin-top:12px}
+@media(max-width:760px){.app{padding:14px 13px 40px}.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{align-items:center}.streak{min-width:90px}.panel{padding:15px}.task{grid-template-columns:22px 1fr}.tasktools{grid-column:2;justify-content:flex-end;margin-top:-3px}.date{font-size:10px}}
+@media(min-width:761px){.side{position:sticky;top:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="sigil">残</div><div><small>PRIVATE WORKBENCH / OFFLINE</small><strong>ZANKA DESK</strong></div></div><div class="date" id="today"></div></header>
+<section class="hero"><div><div class="eyebrow">YOUR OWN LITTLE CONTROL ROOM</div><h1>火種を、消さない。</h1><p>全部を片づけなくていい。次の一手だけ、ここに置いておく。</p></div><div class="streak"><b id="openCount">0</b><span>OPEN TASKS</span></div></section>
+<section class="stats">
+<div class="stat"><span>未完了</span><b id="statOpen">0</b><em>抱えている火種</em></div>
+<div class="stat"><span>今日の完了</span><b id="statDone">0</b><em>進んだぶんだけ</em></div>
+<div class="stat"><span>期限超過</span><b id="statLate">0</b><em>急かすためではなく把握用</em></div>
+<div class="stat"><span>今週の完了</span><b id="statWeek">0</b><em>小さな前進の合計</em></div>
+</section>
+<div class="layout">
+<main>
+<section class="panel">
+<div class="panelhead"><h2>＋ 火種を預ける</h2><span class="sub">考えがまとまってなくてもOK</span></div>
+<textarea id="newTitle" placeholder="例：動画の概要欄にnoteリンクを追加する"></textarea>
+<div class="formgrid">
+<div><label class="label">分類</label><select id="newProject"><option>制作</option><option>発信・運営</option><option>調査・設計</option><option>生活</option><option>その他</option></select></div>
+<div><label class="label">目安日</label><input id="newDue" type="date"></div>
+<div class="wide"><label class="label">次にやること / メモ（任意）</label><input id="newNote" placeholder="例：固定コメントと概要欄の両方を確認"></div>
+</div>
+<div class="actions"><button class="btn primary" id="addBtn">火種を追加</button></div>
+<div class="quickrow"><button class="chip" data-template="note">＋ note公開ループ</button><button class="chip" data-template="video">＋ 動画投稿ループ</button><button class="chip" data-template="idea">＋ アイデア整理</button></div>
+</section>
+<section class="panel">
+<div class="panelhead"><h2>火種一覧</h2><span class="sub" id="listCount">0 ITEMS</span></div>
+<div class="tabs" id="tabs"><button class="tab active" data-filter="all">すべて</button><button class="tab" data-filter="open">未完了</button><button class="tab" data-filter="today">今日</button><button class="tab" data-filter="late">期限超過</button><button class="tab" data-filter="done">完了</button></div>
+<div class="tasklist" id="taskList" style="margin-top:13px"></div>
+</section>
+</main>
+<aside class="side">
+<section class="panel">
+<div class="panelhead"><h2>今日の3つ</h2><span class="sub">MAX 3</span></div>
+<div class="focusbox"><h3>今日の主役を決める</h3><p>全部を今日やる必要はない。選んだ3件だけ見ればいい。</p><div id="focusList"></div></div>
+<div class="notice">チェックはこの端末の中だけに保存される。</div>
+</section>
+<section class="panel">
+<div class="panelhead"><h2>定型ループ</h2><span class="sub">繰り返し作業を分解</span></div>
+<div class="template"><div><strong>note公開ループ</strong><span>本文 → 価格 → 公開 → 告知</span></div><button class="btn small ghost" data-template="note">展開</button></div>
+<div class="template"><div><strong>動画投稿ループ</strong><span>素材 → タイトル → 説明欄 → 投稿</span></div><button class="btn small ghost" data-template="video">展開</button></div>
+<div class="template"><div><strong>アイデア整理</strong><span>種 → 目的 → 最小実験</span></div><button class="btn small ghost" data-template="idea">展開</button></div>
+</section>
+<section class="panel">
+<div class="panelhead"><h2>今週の進み具合</h2><span class="sub">完了した火種</span></div>
+<div style="display:flex;justify-content:space-between;align-items:end"><b style="font-size:25px" id="weekNumber">0</b><span class="sub">件 / 今週</span></div><div class="progress"><i id="weekBar" style="width:0%"></i></div><div class="sub" id="weekCaption">ひとつずつで十分。</div>
+</section>
+<section class="panel">
+<div class="panelhead"><h2>データ管理</h2><span class="sub">端末内保存</span></div>
+<div style="display:grid;gap:8px"><button class="btn ghost" id="exportBtn">データを書き出す（JSON）</button><button class="btn ghost" id="importBtn">バックアップを読み込む</button><input type="file" id="importFile" accept="application/json" hidden><button class="btn ghost" id="demoBtn">サンプルデータを戻す</button><button class="btn ghost" id="clearBtn">すべてのデータを消去</button></div>
+<div class="notice">外部送信なし・アカウント登録なし。ブラウザのデータ消去や端末変更に備えて、ときどき書き出してね。</div>
+</section>
+</aside>
+</div>
+<div class="footer">ZANKA DESK · MADE FOR ONE HUMAN WITH TOO MANY OPEN TABS · OFFLINE FIRST</div>
+</div>
+<div class="modalback" id="modalBack"><div class="modal"><div class="panelhead"><h3>火種を編集</h3><button class="iconbtn" id="closeModal">✕</button></div><input id="editId" type="hidden"><label class="label">タイトル</label><input id="editTitle"><div class="formgrid"><div><label class="label">分類</label><select id="editProject"><option>制作</option><option>発信・運営</option><option>調査・設計</option><option>生活</option><option>その他</option></select></div><div><label class="label">目安日</label><input id="editDue" type="date"></div><div class="wide"><label class="label">次にやること / メモ</label><textarea id="editNote"></textarea></div></div><div class="actions"><button class="btn ghost" id="deleteBtn">削除</button><button class="btn primary" id="saveEdit">保存</button></div></div></div>
+<script>
+const KEY='zanka-desk-v1';
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const uid=()=>Math.random().toString(36).slice(2,10);
+const sample=[
+{id:'s1',title:'note記事の公開後チェック',project:'発信・運営',due:today(),note:'告知リンクと固定記事を確認',done:false,created:Date.now()-86400000,completedAt:null,focus:true},
+{id:'s2',title:'立ち絵の表情差分を1案だけ描く',project:'制作',due:'',note:'完成ではなくラフ1枚で止める',done:false,created:Date.now()-500000,completedAt:null,focus:true},
+{id:'s3',title:'AIパートナー用の設定メモを整理',project:'調査・設計',due:'',note:'重複しているルールを見つける',done:false,created:Date.now()-200000,completedAt:null,focus:false},
+{id:'s4',title:'投稿用サムネイルを書き出す',project:'発信・運営',due:'',note:'',done:true,created:Date.now()-172800000,completedAt:Date.now()-3600000,focus:false}
+];
+let tasks=load(),filter='all';
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return Array.isArray(x)?x:sample.map(x=>({...x}))}catch(e){return sample.map(x=>({...x}))}}
+function save(){localStorage.setItem(KEY,JSON.stringify(tasks));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function startWeek(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
+function render(){
+ const now=today(),open=tasks.filter(t=>!t.done),doneToday=tasks.filter(t=>t.done&&t.completedAt&&new Date(t.completedAt).toDateString()===new Date().toDateString()).length,late=open.filter(t=>t.due&&t.due<now).length,week=tasks.filter(t=>t.done&&t.completedAt>=startWeek()).length;
+ document.getElementById('openCount').textContent=open.length;document.getElementById('statOpen').textContent=open.length;document.getElementById('statDone').textContent=doneToday;document.getElementById('statLate').textContent=late;document.getElementById('statWeek').textContent=week;document.getElementById('weekNumber').textContent=week;document.getElementById('weekBar').style.width=Math.min(100,week/7*100)+'%';document.getElementById('weekCaption').textContent=week?`今週 ${week} 件。ちゃんと進んでる。`:'ゼロからでも問題なし。';
+ const list=tasks.filter(t=>filter==='all'||filter==='open'&&!t.done||filter==='done'&&t.done||filter==='today'&&!t.done&&t.due===now||filter==='late'&&!t.done&&t.due&&t.due<now).sort((a,b)=>(a.done-b.done)||(a.due||'9999').localeCompare(b.due||'9999')||b.created-a.created);
+ document.getElementById('listCount').textContent=list.length+' ITEMS';
+ document.getElementById('taskList').innerHTML=list.length?list.map(t=>`<article class="task ${t.done?'done':''}"><input class="check" type="checkbox" data-check="${t.id}" ${t.done?'checked':''} aria-label="完了"><div><div class="tasktitle">${esc(t.title)}</div>${t.note?`<div class="tasknote">${esc(t.note)}</div>`:''}<div class="meta"><span class="tag">${esc(t.project)}</span>${t.due?`<span class="tag ${t.due<now&&!t.done?'red':''}">${t.due===now?'今日':esc(t.due)}</span>`:''}${t.done?'<span class="tag">完了</span>':''}</div></div><div class="tasktools"><button class="iconbtn" data-focus="${t.id}" aria-label="今日の3つに追加">${t.focus?"◆":"◇"}</button><button class="iconbtn" data-edit="${t.id}" aria-label="編集">✎</button></div></article>`).join(''):'<div class="empty">ここには何もない。空白も立派な状態。</div>';
+ const focus=tasks.filter(t=>t.focus&&!t.done).slice(0,3);
+ document.getElementById('focusList').innerHTML=focus.length?focus.map(t=>`<label class="focusitem"><input type="checkbox" data-focusdone="${t.id}"><span>${esc(t.title)}</span></label>`).join(''):'<div class="sub">まだ選ばれていないよ。一覧の火種から「今日の3つ」に追加してね。</div>';
+ document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
+}
+function addTask(title,project,due,note){if(!title.trim())return;tasks.unshift({id:uid(),title:title.trim(),project,due,note:note.trim(),done:false,created:Date.now(),completedAt:null,focus:false});save();document.getElementById('newTitle').value='';document.getElementById('newNote').value='';document.getElementById('newDue').value=''}
+document.getElementById('addBtn').onclick=()=>addTask(document.getElementById('newTitle').value,document.getElementById('newProject').value,document.getElementById('newDue').value,document.getElementById('newNote').value);
+document.getElementById('newTitle').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))document.getElementById('addBtn').click()});
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;render()}};
+document.getElementById('taskList').onchange=e=>{const id=e.target.dataset.check;if(id){const t=tasks.find(t=>t.id===id);t.done=e.target.checked;t.completedAt=t.done?Date.now():null;if(t.done)t.focus=false;save()}};
+document.getElementById('focusList').onchange=e=>{const id=e.target.dataset.focusdone;if(id){const t=tasks.find(t=>t.id===id);t.done=true;t.completedAt=Date.now();t.focus=false;save()}};
+document.getElementById('taskList').onclick=e=>{const fid=e.target.dataset.focus;if(fid){const t=tasks.find(t=>t.id===fid);if(t){if(!t.focus&&tasks.filter(x=>x.focus&&!x.done).length>=3){alert('今日の3つは最大3件。先にどれかを外してね。');return}t.focus=!t.focus;save()}return}const id=e.target.dataset.edit;if(!id)return;const t=tasks.find(t=>t.id===id);document.getElementById('editId').value=id;document.getElementById('editTitle').value=t.title;document.getElementById('editProject').value=t.project;document.getElementById('editDue').value=t.due||'';document.getElementById('editNote').value=t.note||'';document.getElementById('modalBack').classList.add('show')};
+function close(){document.getElementById('modalBack').classList.remove('show')}
+document.getElementById('closeModal').onclick=close;document.getElementById('modalBack').onclick=e=>{if(e.target.id==='modalBack')close()};
+document.getElementById('saveEdit').onclick=()=>{const t=tasks.find(t=>t.id===document.getElementById('editId').value);if(!t)return;t.title=document.getElementById('editTitle').value.trim()||t.title;t.project=document.getElementById('editProject').value;t.due=document.getElementById('editDue').value;t.note=document.getElementById('editNote').value;save();close()};
+document.getElementById('deleteBtn').onclick=()=>{const id=document.getElementById('editId').value;if(confirm('この火種を削除する？')){tasks=tasks.filter(t=>t.id!==id);save();close()}};
+function template(which){
+ const sets={
+ note:[['本文の最終確認','誤字・見出し・リンクを確認'],['価格と公開設定','価格・公開範囲・予約日時を確認'],['公開して表示確認','公開ページをスマホで開く'],['告知リンクを配置','Xなど告知先のリンクを確認']],
+ video:[['素材と書き出しを確認','音量・画角・ファイル名'],['タイトルとサムネイル','内容が伝わるか確認'],['概要欄とリンク','関連リンク・クレジット'],['公開後チェック','表示・固定コメントを確認']],
+ idea:[['アイデアを一文にする','誰の何を楽にする？'],['最小の完成条件を決める','10〜30分で試せる形にする'],['小さく試す','結果と気づきをメモする']]
+ };
+ const project=which==='idea'?'調査・設計':'発信・運営';const names={note:'note公開ループ',video:'動画投稿ループ',idea:'アイデア整理'};
+ if(!confirm(`${names[which]}のタスクを追加する？`))return;
+ sets[which].slice().reverse().forEach(([title,note])=>tasks.unshift({id:uid(),title,note,project,due:'',done:false,created:Date.now(),completedAt:null,focus:false}));save();
+}
+document.querySelectorAll('[data-template]').forEach(b=>b.onclick=()=>template(b.dataset.template));
+document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'ZANKA DESK',version:1,exportedAt:new Date().toISOString(),tasks},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zanka-desk-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());const arr=Array.isArray(data)?data:data.tasks;if(!Array.isArray(arr)||!arr.every(t=>t&&typeof t.title==='string'))throw Error();if(confirm(`${arr.length}件のデータで現在の一覧を置き換える？`)){tasks=arr;save()}}catch(err){alert('読み込めるバックアップではないみたい。')}e.target.value=''};
+document.getElementById('demoBtn').onclick=()=>{if(confirm('サンプルデータに戻す？現在のデータは置き換わるよ。')){tasks=sample.map(t=>({...t}));save()}};
+document.getElementById('clearBtn').onclick=()=>{if(confirm('すべての火種を削除する？この操作は元に戻せないよ。')){tasks=[];save()}};
+const d=new Date();document.getElementById('today').textContent=d.toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});render();
+</script>
+</body></html>
